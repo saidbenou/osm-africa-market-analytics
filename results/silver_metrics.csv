@@ -1,0 +1,11 @@
+metric,value
+Input entities (bronze),143214.0
+Duplicates removed,6317.0
+Out-of-target entities removed,16713.0
+Output entities (silver),120184.0
+With phone,13155.0
+With generic email,1912.0
+With website,3002.0
+Cooperatives,163.0
+A prospects (organisations),1356.0
+Deduplication time (s),5.9

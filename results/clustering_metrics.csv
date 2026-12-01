@@ -1,0 +1,7 @@
+metric,value
+Segmented entities,120184.0
+Number of clusters (K),10.0
+Silhouette score,0.791
+Inertia,65478.0
+Features used,17.0
+"PCA variance, 2 axes (%)",63.1

@@ -1,0 +1,217 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{ItemLabels=\textbullet}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.3cm, bottom=2.3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small, labelfont=bf, labelsep=colon, skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Said Benoukhanchouch},
+  pdftitle={Où lancer un logiciel de gestion en Afrique ?}}
+
+\definecolor{bleu}{HTML}{1F3864}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{fond}{HTML}{EEF3FA}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{bleu}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Où lancer un logiciel de gestion en Afrique ?}
+\fancyhead[R]{\small\color{gray}Said Benoukhanchouch}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\encadre}[1]{%
+  \par\noindent\colorbox{fond}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.4em}#1\vspace{0.4em}}}\par}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+  {\color{bleu}\rule{\linewidth}{1pt}}\\[0.8em]
+  {\LARGE\bfseries\color{bleu} Où lancer un logiciel de gestion en Afrique ?}\\[0.5em]
+  {\large Un projet de business analytics fondé sur le big data}\\[0.8em]
+  {\color{bleu}\rule{\linewidth}{1pt}}\\[0.6em]
+  Said Benoukhanchouch\quad·\quad Cycle d'ingénieur Big Data \& Analytics\quad·\quad Décembre 2026
+\end{center}
+\vspace{0.6em}
+
+\section{La question}
+
+\encadre{\large\bfseries Un éditeur de logiciel de facturation et de gestion pour TPE et PME veut
+s'étendre en Afrique : dans quel pays doit-il commencer, et quelles entreprises doit-il contacter
+en premier ?}
+
+Réponse courte : \textbf{le Maroc}, où se trouvent 560 des 1\,356 organisations jugées prioritaires
+dans huit pays africains. Ce classement reste le même quelle que soit la méthode de calcul utilisée.
+
+\section{Le contexte}
+
+L'idée de ce projet est la mienne. Je l'ai conçue et menée pendant mon stage de fin d'année, à
+l'été 2026, dans le cadre de mon cycle d'ingénieur en Big Data \& Analytics.
+
+Le constat de départ est simple : une petite entreprise qui veut s'exporter n'a ni étude de marché
+ni fichier de prospects pour les pays visés, et ces données coûtent cher. Pourtant, des millions
+d'entreprises sont déjà répertoriées gratuitement dans OpenStreetMap, la carte collaborative
+mondiale, avec souvent leur activité, leur téléphone ou leur site web.
+
+Le but est donc du \textbf{business analytics} : transformer une donnée ouverte, massive et
+désordonnée en une décision commerciale argumentée. Le big data n'est pas une fin en soi, c'est le
+moyen de répondre à une question de direction générale avec des chiffres vérifiables.
+
+\section{Comment le projet fonctionne}
+
+Le projet suit le chemin d'une décision : collecter, nettoyer, mesurer, regrouper, puis montrer.
+
+\begin{enumerate}
+  \item \textbf{Collecter} : télécharger les cartes OpenStreetMap complètes des huit pays étudiés
+        et en extraire chaque lieu qui ressemble à une entreprise, c'est-à-dire un nom et une
+        activité (commerce, hôtel, atelier, bureau\ldots).
+  \item \textbf{Nettoyer} : supprimer les doublons, écarter ce qui n'est pas un client possible
+        (bureaux de poste, banques, administrations), et remettre au même format les téléphones,
+        e-mails et sites web.
+  \item \textbf{Qualifier} : donner à chaque entreprise un score selon qu'elle est joignable,
+        présente en ligne et dans un secteur qui a besoin d'un logiciel de facturation. Les
+        meilleures deviennent des organisations prioritaires, comptées une seule fois même si
+        elles ont plusieurs établissements.
+  \item \textbf{Comparer les pays} : calculer pour chaque pays un score de marché qui combine le
+        volume d'organisations prioritaires et la facilité à les joindre, puis vérifier que le
+        classement tient avec trois méthodes de calcul différentes.
+  \item \textbf{Segmenter} : regrouper automatiquement les entreprises en profils semblables,
+        pour savoir qui appeler, qui qualifier et qui laisser de côté.
+  \item \textbf{Restituer} : rassembler le tout dans un entrepôt de données contrôlé par des
+        tests, puis dans des tableaux de bord lisibles par un décideur non technique.
+\end{enumerate}
+
+\section{Le travail big data}
+
+Le cœur technique consiste à réduire 151,9 millions d'objets cartographiques à 1\,356
+organisations à contacter, sans perdre ni inventer d'information.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fr/volumes.pdf}
+  \caption{151,9 millions d'objets réduits à 1\,356 organisations à contacter
+           (traitement des fichiers OpenStreetMap des huit pays, été 2026).}
+\end{figure}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{>{\bfseries}l X}
+    \toprule
+    Étape & Ce qui se passe \\
+    \midrule
+    Fichiers bruts & Routes, bâtiments, rivières et lieux des huit pays : 873 Mo compressés \\
+    Couche bronze  & Seuls les lieux portant un nom et une activité sont gardés : 6,5 Mo au format Parquet \\
+    Couche silver  & 6\,317 doublons (4,4 \%) et 16\,713 entités hors cible retirés ; contacts normalisés \\
+    Couche gold    & Score, regroupement par organisation, indicateurs par pays, secteur et ville \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Les couches de l'architecture médaillon.}
+\end{table}
+
+Les choix techniques qui ont compté :
+\begin{itemize}
+  \item \textbf{Lecture en flux} des cartes brutes avec osmium : 79 minutes pour les huit pays,
+        sans jamais charger un fichier entier en mémoire.
+  \item \textbf{Architecture médaillon} (bronze, silver, gold) : chaque couche est sauvegardée, ce
+        qui permet de corriger une étape sans tout relancer.
+  \item \textbf{Traitement distribué avec Apache Spark} (PySpark) : le dédoublonnage par fonctions
+        de fenêtre traite les 143\,214 lignes en 5,9 secondes. Sur Google Colab, l'API DataFrame
+        s'est montrée environ 5 fois plus rapide qu'un MapReduce écrit à la main sur les RDD
+        (0,62 s contre 3,36 s).
+  \item \textbf{Apprentissage non supervisé} : un K-means sur 17 variables forme 10 groupes bien
+        séparés (silhouette de 0,791).
+  \item \textbf{Entrepôt de données} DuckDB en schéma en étoile, contrôlé par 36 tests
+        automatiques : 34 réussis, 2 alertes et aucun échec bloquant.
+\end{itemize}
+
+\section{Les résultats}
+
+Le Maroc arrive premier avec les trois méthodes de classement, et le Bénin quatrième avec les trois
+aussi : ce sont les deux positions les plus stables de l'étude.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fr/morocco_benin.pdf}
+  \caption{Le Maroc a 9 fois plus d'organisations prioritaires, le Bénin joint une plus grande
+           part de ses entreprises (moyenne calculée sur les huit pays étudiés).}
+\end{figure}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{X r r r}
+    \toprule
+    Indicateur & Maroc (1\textsuperscript{er}) & Bénin (4\textsuperscript{e}) & Six autres pays réunis \\
+    \midrule
+    Entreprises recensées & 33\,934 & 8\,812 & 77\,438 \\
+    Entreprises joignables (téléphone, e-mail ou site) & 4\,220 & 1\,762 & 8\,333 \\
+    Organisations prioritaires & 560 & 61 & 735 \\
+    Rang selon les 3 méthodes & 1 / 1 / 1 & 4 / 4 / 4 & variable \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Le Maroc et le Bénin face aux six autres pays étudiés.}
+\end{table}
+
+\textbf{Le Maroc} gagne par le volume : il concentre 41 \% des organisations prioritaires de
+l'étude, dont 57 \% dans l'hébergement touristique (Marrakech, Essaouira, Fès). C'est le marché où
+une équipe commerciale trouve le plus vite des interlocuteurs qualifiés.
+
+\textbf{Le Bénin} montre l'autre visage du problème : une entreprise sur cinq y est joignable, bien
+plus qu'au Maroc, mais peu sont assez digitalisées pour être prioritaires (61). C'est un marché à
+travailler par téléphone et sur la durée, notamment auprès de ses 27 coopératives, plutôt qu'un
+marché d'ouverture.
+
+Sur l'ensemble des 120\,184 entreprises, la segmentation dégage trois familles.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fr/families.pdf}
+  \caption{Moins d'une entreprise sur cent est une cible prioritaire (segmentation K-means,
+           10 groupes regroupés en 3 familles).}
+\end{figure}
+
+Neuf entreprises sur dix n'ont aucun contact renseigné : le vrai marché adressable est bien plus
+petit que le volume brut, et c'est ce que l'analyse permet de chiffrer.
+
+\section{Ce que cela permet de décider}
+
+\encadre{La décision recommandée est de \textbf{consolider le Maroc avant d'ouvrir un second
+marché}, avec une prospection ciblée qui commence par l'hébergement touristique.}
+
+Les limites à garder en tête :
+\begin{itemize}
+  \item \textbf{Les volumes sont des minimums} : OpenStreetMap recense mieux les commerces visibles
+        que les entreprises B2B, et les usines dessinées comme des surfaces n'ont pas été traitées.
+  \item \textbf{Le score est fixé a priori} : le classement des pays résiste aux changements de
+        pondération, mais le détail des prospects doit être validé par de vrais appels.
+  \item \textbf{Protection des données} : une partie des adresses sont des messageries
+        personnelles. Leur usage commercial doit respecter la loi marocaine 09-08 avant toute
+        campagne.
+\end{itemize}
+
+\section*{Confidentialité}
+
+{\small Ce document ne présente que des résultats agrégés, issus de données publiques. Il ne cite ni
+l'entreprise d'accueil, ni ses données internes (trafic du site, publicité, tarifs), ni aucune
+entreprise ou coordonnée individuelle de la liste de prospects. Les données cartographiques
+proviennent d'OpenStreetMap, \textcopyright{} contributeurs OpenStreetMap, sous licence ODbL.}
+
+\end{document}

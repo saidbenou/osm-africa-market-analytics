@@ -1,0 +1,211 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.3cm, bottom=2.3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small, labelfont=bf, labelsep=colon, skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Said Benoukhanchouch},
+  pdftitle={Where should a business software launch in Africa?}}
+
+\definecolor{bleu}{HTML}{1F3864}
+\definecolor{fond}{HTML}{EEF3FA}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{bleu}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Where should a business software launch in Africa?}
+\fancyhead[R]{\small\color{gray}Said Benoukhanchouch}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\encadre}[1]{%
+  \par\noindent\colorbox{fond}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.4em}#1\vspace{0.4em}}}\par}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{center}
+  {\color{bleu}\rule{\linewidth}{1pt}}\\[0.8em]
+  {\LARGE\bfseries\color{bleu} Where should a business software launch in Africa?}\\[0.5em]
+  {\large A business analytics project built on big data}\\[0.8em]
+  {\color{bleu}\rule{\linewidth}{1pt}}\\[0.6em]
+  Said Benoukhanchouch\quad·\quad Engineering degree in Big Data \& Analytics\quad·\quad December 2026
+\end{center}
+\vspace{0.6em}
+
+\section{The question}
+
+\encadre{\large\bfseries A publisher of invoicing and management software for small businesses
+wants to expand into Africa: which country should it start with, and which businesses should it
+contact first?}
+
+Short answer: \textbf{Morocco}, home to 560 of the 1,356 organisations rated as priority prospects
+across eight African countries. The ranking stays the same whatever calculation method is used.
+
+\section{Background}
+
+This project is my own idea. I designed and carried it out during my final-year internship in the
+summer of 2026, as part of my engineering degree in Big Data \& Analytics.
+
+The starting point is simple: a small company that wants to expand abroad has neither a market
+study nor a prospect list for its target countries, and such data is expensive. Yet millions of
+businesses are already listed for free in OpenStreetMap, the collaborative world map, often with
+their activity, phone number or website.
+
+The goal is therefore \textbf{business analytics}: turning open, massive and messy data into a
+well-argued commercial decision. Big data is not an end in itself; it is the means to answer a
+management question with verifiable figures.
+
+\section{How the project works}
+
+The project follows the path of a decision: collect, clean, measure, group, then present.
+
+\begin{enumerate}
+  \item \textbf{Collect}: download the full OpenStreetMap extracts of the eight countries and pull
+        out every place that looks like a business, meaning a name and an activity (shop, hotel,
+        workshop, office\ldots).
+  \item \textbf{Clean}: remove duplicates, set aside what cannot be a customer (post offices,
+        banks, public administrations), and bring phone numbers, emails and websites to a single
+        format.
+  \item \textbf{Qualify}: give each business a score based on whether it can be reached, has an
+        online presence and works in a sector that needs invoicing software. The best become
+        priority organisations, counted only once even if they have several branches.
+  \item \textbf{Compare countries}: compute a market score for each country that combines the
+        number of priority organisations and how easy they are to reach, then check that the
+        ranking holds with three different calculation methods.
+  \item \textbf{Segment}: automatically group businesses into similar profiles, to know whom to
+        call, whom to qualify and whom to leave aside.
+  \item \textbf{Present}: deliver the results as a summary and dashboards that a non-technical
+        decision maker can read.
+\end{enumerate}
+
+\section{The big data work}
+
+The technical core consists of reducing 151.9 million map objects to 1,356 organisations to
+contact, without losing or inventing information.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/en/volumes.pdf}
+  \caption{151.9 million objects reduced to 1,356 organisations to contact
+           (processing of the OpenStreetMap files of the eight countries, summer 2026).}
+\end{figure}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{>{\bfseries}l X}
+    \toprule
+    Step & What happens \\
+    \midrule
+    Raw files     & Roads, buildings, rivers and places of the eight countries: 873 MB compressed \\
+    Bronze layer  & Only places with a name and an activity are kept: 6.5 MB in Parquet format \\
+    Silver layer  & 6,317 duplicates (4.4\,\%) and 16,713 out-of-target entities removed; contacts normalised \\
+    Gold layer    & Score, grouping by organisation, indicators by country, sector and city \\
+    \bottomrule
+  \end{tabularx}
+  \caption{The layers of the medallion architecture.}
+\end{table}
+
+The technical choices that mattered:
+\begin{itemize}
+  \item \textbf{Streaming reads} of the raw maps with osmium: 79 minutes for the eight countries,
+        without ever loading a whole file into memory.
+  \item \textbf{Medallion architecture} (bronze, silver, gold): each layer is saved, so a step can
+        be fixed without re-running everything.
+  \item \textbf{Distributed processing with Apache Spark} (PySpark): deduplication with window
+        functions processes the 143,214 rows in 5.9 seconds. On Google Colab, the DataFrame API
+        was about 5 times faster than a hand-written MapReduce on RDDs (0.62\,s versus 3.36\,s).
+  \item \textbf{Unsupervised learning}: a K-means on 17 variables produces 10 well-separated groups
+        (silhouette of 0.791).
+  \item \textbf{Data warehouse}: DuckDB star schema, checked by 36 automated tests: 34 passed,
+        2 warnings and no blocking failure.
+\end{itemize}
+
+\section{Results}
+
+Morocco comes first with all three ranking methods, and Benin fourth with all three as well: these
+are the two most stable positions in the study.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/en/morocco_benin.pdf}
+  \caption{Morocco has 9 times more priority organisations, while Benin can reach a larger share of
+           its businesses (average computed over the eight countries studied).}
+\end{figure}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{X r r r}
+    \toprule
+    Indicator & Morocco (1st) & Benin (4th) & Six other countries \\
+    \midrule
+    Businesses listed & 33,934 & 8,812 & 77,438 \\
+    Reachable businesses (phone, email or website) & 4,220 & 1,762 & 8,333 \\
+    Priority organisations & 560 & 61 & 735 \\
+    Rank with the 3 methods & 1 / 1 / 1 & 4 / 4 / 4 & varies \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Morocco and Benin compared with the six other countries studied.}
+\end{table}
+
+\textbf{Morocco} wins on volume: it holds 41\,\% of the priority organisations in the study, 57\,\%
+of them in tourist accommodation (Marrakech, Essaouira, Fez). It is the market where a sales team
+finds qualified contacts the fastest.
+
+\textbf{Benin} shows the other side of the problem: one business in five can be reached there, far
+more than in Morocco, but few are digital enough to be priority prospects (61). It is a market to
+work by phone and over time, notably with its 27 cooperatives, rather than a launch market.
+
+Across all 120,184 businesses, the segmentation reveals three families.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/en/families.pdf}
+  \caption{Less than one business in a hundred is a priority target (K-means segmentation,
+           10 groups merged into 3 families).}
+\end{figure}
+
+Nine businesses out of ten have no contact details at all: the truly addressable market is much
+smaller than the raw volume, and this is what the analysis makes it possible to quantify.
+
+\section{What this makes it possible to decide}
+
+\encadre{The recommended decision is to \textbf{consolidate Morocco before opening a second
+market}, with targeted prospecting starting with tourist accommodation.}
+
+Limitations to keep in mind:
+\begin{itemize}
+  \item \textbf{Volumes are minimums}: OpenStreetMap lists visible shops better than B2B companies,
+        and factories drawn as areas were not processed.
+  \item \textbf{The score is set a priori}: the country ranking holds when the weights change, but
+        the individual prospects must be validated by real calls.
+  \item \textbf{Data protection}: some addresses are personal mailboxes. Their commercial use must
+        comply with Moroccan law 09-08 before any campaign.
+\end{itemize}
+
+\section*{Confidentiality}
+
+{\small This document only presents aggregated results drawn from public data. It does not name the
+host company, nor its internal data (website traffic, advertising, pricing), nor any individual
+business or contact detail from the prospect list. Map data from OpenStreetMap,
+\textcopyright{} OpenStreetMap contributors, under the ODbL licence.}
+
+\end{document}

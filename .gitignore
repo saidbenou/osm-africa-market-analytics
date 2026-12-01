@@ -1,0 +1,16 @@
+data/
+segments/
+config/
+*.pbf
+*.parquet
+*.zip
+.env
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+*.aux
+*.log
+*.out
+*.toc
